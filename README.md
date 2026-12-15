@@ -13,3 +13,5 @@ FUNCTIONALITEITEN
 7. Export rapport naar CSV (Gevraagd in de opdraht om te exporten naar CSV).
 - Status -> (Library, Reading, Archive en Dropped) Dit zijn alle statussen die een boek kan hebben waneer ze de
 Book Void verlaten.
+
+Deze file wordt nog aangepast!

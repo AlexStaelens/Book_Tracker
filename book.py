@@ -1,4 +1,4 @@
-
+#Dit is onze book frame voor nu
 
 class Book:
     def __init__(self, id, title, author, genre, year, status):
