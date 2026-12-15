@@ -12,4 +12,4 @@ FUNCTIONALITEITEN
 6. Book droppen (Als je stopt met een book te lezen, maar deze niet hebt uitgelezen. Kan je deze in de dropped list steken).
 7. Export rapport naar CSV (Gevraagd in de opdraht om te exporten naar CSV).
 - Status -> (Library, Reading, Archive en Dropped) Dit zijn alle statussen die een boek kan hebben waneer ze de
-                                                    Book Void verlaten.
+Book Void verlaten.
