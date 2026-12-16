@@ -17,7 +17,29 @@ def main():
     #zonder library = Library() heb je geen object library, dus: 'Library.add_book(library, boek1)' doen.
     library.add_book(boek1)
     library.add_book(boek2)
-    library.add_book(boek3)
+    
+    #We gaan nu met input werken in de plaats dan manueel boeken toevoegen.
+    while True:
+        print("\n-=- BOOK TRACKER -=-")
+        print("1. Boek toevoegen")
+        print("2. Toon alle boeken")
+        print("3. Exit")
+
+        choice = input("Keuze: ")
+
+        if choice == "1":
+            title = input("Titel: ")
+            author = input("Auteur")
+            
+            book = Book(1, title, author, "/", "/", "Library")
+            
+            library.add_book(book)
+
+            
+        elif choice == "2":
+            library.show_books()
+        elif choice == "3":
+            break
     
     library.show_books()
 
