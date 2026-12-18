@@ -17,6 +17,16 @@ def main():
     void_library.add_book(boek2)
     void_library.add_book(boek3)
     
+    #TEST
+    my_library.add_book(boek1)
+    my_library.add_book(boek2)
+    my_library.show_books()
+    my_library.change_status("2", "Reading")
+    my_library.show_reading()
+    my_library.remove_book("2")
+    my_library.show_books()
+
+    
     while True:
         print("\n-=- BOOK TRACKER -=-")
         print("1. Void Library")
@@ -94,6 +104,10 @@ def main():
                     
                     my_library.add_book(book)
                     print("Boek succesvol toegevoegd!")
+                
+                elif my_choice == "3":
+                    print("hello")
+                
                 else:
                     break
 
