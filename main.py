@@ -5,22 +5,18 @@ from library import Library
 
 
 def main():
-    library = Library()
+    void_library = Library()
+    my_library = Library()
+    
     
     boek1 = Book("1", "1984", "George Orwell", "Dystopie", "1949", "Reading")
     boek2 = Book("2", "Shadow Slave - Child of Shadows", "Guiltythree", "Fantasy", "2026", "Library")
     boek3 = Book("3", "Harry Potter and The Deadly Hallows", "J.K. Rowling", "Fantasy", "2007", "None")
-    print(boek1)
-    print(boek2)
-    print(boek3)
 
-    #zonder library = Library() heb je geen object library, dus: 'Library.add_book(library, boek1)' doen.
-    library.add_book(boek1)
-    library.add_book(boek2)
+    void_library.add_book(boek1)
+    void_library.add_book(boek2)
+    void_library.add_book(boek3)
     
-    #We gaan nu met input werken in de plaats dan manueel boeken toevoegen.
-    
-    #Note -> voeg Void Library als choice toe.
     while True:
         print("\n-=- BOOK TRACKER -=-")
         print("1. Void Library")
@@ -29,36 +25,62 @@ def main():
 
         choice = input("Keuze: ")
         
+        #Void Library
         if choice == "1":
-            print("-=- VOID LIBRARY -=-")
+            while True:
+                print("-=- VOID LIBRARY -=-")
             
-            print("1. Toon alle beschikbare boeken")
-            print("2. Zoek een boek")
-            print("3. Voeg boek toe aan My Library")
-            print("4. Terug naar hoofdmenu")
+                print("1. Toon alle boeken")
+                print("2. Voeg boek toe aan My Library")
+                print("3. Terug naar hoofdmenu")
             
-            void_choice = input("Keuze: ")
+                void_choice = input("Keuze: ")
             
-            if void_choice == "1":
-                title = input("Titel: ")
-                author = input("Auteur")
+                if void_choice == "1":
+                    void_library.show_books()
                 
-                book = Book(1, title, author, "/", "/", "Library")
+                elif void_choice == "2":
+                    title = input("Titel: ")
+                    author = input("Auteur")
                 
-                library.add_book(book)
-            
+                    book = Book(1, title, author, "/", "/", "Library")
+                
+                    my_library.add_book(book)
+                else:
+                    break
+        
+        #My Library
         elif choice == "2":
-            print("-=- MY LIBRARY -=-")
-            print("1. Toon mijn boeken")
-            print("2. Voeg zelf een boek toe")
-            print("3. Verwijder een boek")
-            print("4. Verander de status van een boek")
-            print("5. Terug naar hoofdmenu")
-            library.show_books()
+            while True:
+                
+                print("-=- MY LIBRARY -=-")
+                print("1. Toon mijn boeken")
+                print("2. Voeg zelf een boek toe")
+                print("3. Verwijder een boek")
+                print("4. Verander de status van een boek")
+                print("5. Terug naar hoofdmenu")
+                
+                my_choice = input("Keuze: ")
+                
+                if my_choice == "1":
+                    my_library.show_books()
+                
+                elif my_choice == "2":
+                    title = input("Titel: ")
+                    author = input("Auteur")
+                    
+                    book = Book(str(len(my_library.books) + 1), title, author, "/", "/", "Library")
+                    
+                    my_library.add_book(book)
+                    print("Boek succesvol toegevoegd!")
+                else:
+                    break
+
         elif choice == "3":
+            print("Book Tracker afgesloten!")
             break
     
-    library.show_books()
+    my_library.show_books()
 
 main()
 
