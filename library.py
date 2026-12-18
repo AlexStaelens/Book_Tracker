@@ -5,8 +5,49 @@ class Library:
     
     def add_book(self, book):
         self.books.append(book)
+            
+    def remove_book(self, book_id):
+        for book in self.books:
+            if book.id == book_id:
+                self.books.remove(book)
+                print(f"{book.title} - {book.author} has been removed from your library.")
+                return
+        
+        print("Book not found.")
     
+    def change_status(self, book_id, new_status):
+        valid_statuses = ["Library", "Reading", "Archive", "Dropped"]
+        
+        if new_status not in valid_statuses:
+            print("Invalid status.")
+            return
+        for book in self.books:
+            if book.id == book_id:
+                book.status = new_status
+                print(f"{book.title} status changed to {new_status}.")
+                return
+        
+        print("Book not found.")
+        
+    #Show Methods
     def show_books(self):
         for book in self.books:
             print(book)
+    
+    def show_reading(self):
 
+        for book in self.books:
+            if book.status == "Reading":
+                print(book)
+    
+    def show_archived(self):
+
+        for book in self.books:
+            if book.status == "Archived":
+                print(book)
+    
+    def show_dropped(self):
+
+        for book in self.books:
+            if book.status == "Dropped":
+                print(book)
