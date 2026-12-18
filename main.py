@@ -40,13 +40,34 @@ def main():
                     void_library.show_books()
                 
                 elif void_choice == "2":
-                    title = input("Titel: ")
-                    author = input("Auteur")
-                
-                    book = Book(1, title, author, "/", "/", "Library")
-                
-                    my_library.add_book(book)
+                    #Eumerate - we lopen door lijst en vragen elk nummer op.
+                    for index, book in enumerate(void_library.books, start=1):
+                        print(f"{index}. {book.title} - {book.author}")
+
+                    selection = input("\nGeef het ID-nummer van een boek: ")
+                    
+                    #Hierbij gaan we onze index gebruiken om het boek te selecteren (selection wordt naar int gezet)
+                    if selection.isdigit():
+                        index = int(selection)-1
+                        
+                        if 0 <= index < len(void_library.books):
+                            selected_book = void_library.books[index]
+                            
+                            new_book = Book(selected_book.id,
+                                            selected_book.title,
+                                            selected_book.author,
+                                            selected_book.genre, 
+                                            selected_book.year,
+                                            "Library"
+                            )
+                    
+                        my_library.add_book(new_book)
+                        print(f"\n{new_book.title} | is toegevoegd aan My Library!")
+                    else:
+                        print("Dit is geen geldig boeknummer!")
+                        break
                 else:
+                    print("Gelieve een geldig nummer in te voeren.")
                     break
         
         #My Library
