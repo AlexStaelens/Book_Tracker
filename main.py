@@ -19,24 +19,41 @@ def main():
     library.add_book(boek2)
     
     #We gaan nu met input werken in de plaats dan manueel boeken toevoegen.
+    
+    #Note -> voeg Void Library als choice toe.
     while True:
         print("\n-=- BOOK TRACKER -=-")
-        print("1. Boek toevoegen")
-        print("2. Toon alle boeken")
+        print("1. Void Library")
+        print("2. My Library")
         print("3. Exit")
 
         choice = input("Keuze: ")
-
+        
         if choice == "1":
-            title = input("Titel: ")
-            author = input("Auteur")
+            print("-=- VOID LIBRARY -=-")
             
-            book = Book(1, title, author, "/", "/", "Library")
+            print("1. Toon alle beschikbare boeken")
+            print("2. Zoek een boek")
+            print("3. Voeg boek toe aan My Library")
+            print("4. Terug naar hoofdmenu")
             
-            library.add_book(book)
-
+            void_choice = input("Keuze: ")
+            
+            if void_choice == "1":
+                title = input("Titel: ")
+                author = input("Auteur")
+                
+                book = Book(1, title, author, "/", "/", "Library")
+                
+                library.add_book(book)
             
         elif choice == "2":
+            print("-=- MY LIBRARY -=-")
+            print("1. Toon mijn boeken")
+            print("2. Voeg zelf een boek toe")
+            print("3. Verwijder een boek")
+            print("4. Verander de status van een boek")
+            print("5. Terug naar hoofdmenu")
             library.show_books()
         elif choice == "3":
             break
