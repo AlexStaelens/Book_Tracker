@@ -10,4 +10,4 @@ class Book:
         self.status = status
 
     def __str__(self):
-        return f"{self.title} - {self.author} ({self.status})"
+        return f"{self.title} - {self.author} | {self.genre} | {self.year} | Status: {self.status})"
