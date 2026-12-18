@@ -61,8 +61,8 @@ def main():
                                             "Library"
                             )
                     
-                        my_library.add_book(new_book)
-                        print(f"\n{new_book.title} | is toegevoegd aan My Library!")
+                            my_library.add_book(new_book)
+                            print(f"\n{new_book.title} | is toegevoegd aan My Library!")
                     else:
                         print("Dit is geen geldig boeknummer!")
                         break
