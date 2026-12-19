@@ -73,6 +73,9 @@ def main():
                     
                             my_library.add_book(new_book)
                             print(f"\n{new_book.title} | is toegevoegd aan My Library!")
+                        else:
+                            print("Dit boeknummer bestaat niet.")
+                        
                     else:
                         print("Dit is geen geldig boeknummer!")
                         break
@@ -89,7 +92,10 @@ def main():
                 print("2. Voeg zelf een boek toe")
                 print("3. Verwijder een boek")
                 print("4. Verander de status van een boek")
-                print("5. Terug naar hoofdmenu")
+                print("5. Toon mijn Reading List")
+                print("6. Toon Archived books")
+                print("7. Toon Dropped books list")
+                print("8. Terug naar hoofdmenu")
                 
                 my_choice = input("Keuze: ")
                 
@@ -98,15 +104,64 @@ def main():
                 
                 elif my_choice == "2":
                     title = input("Titel: ")
-                    author = input("Auteur")
+                    author = input("Auteur: ")
+                    genre = input("Genre: ")
+                    year = input("Publicatiejaar: ")
                     
-                    book = Book(str(len(my_library.books) + 1), title, author, "/", "/", "Library")
+                    #We gaan een ID zoeken dat nog niet gebruikt is. (Dit wordt vervangen: str(len(my_library.books) + 1))
+                    existing_ids = [
+                        int(book.id) 
+                        for book in my_library.books 
+                        if str(book.id).isdigit()
+                    ]
                     
+                    new_id = str(max(existing_ids, default=0) + 1)
+                    book = Book(new_id, title, author, genre, year, "Library")
+
                     my_library.add_book(book)
                     print("Boek succesvol toegevoegd!")
                 
                 elif my_choice == "3":
-                    print("hello")
+                    my_library.show_books()
+                    book_id = input("Geef het ID van het boek dat je wilt verwijderen: ")
+                    my_library.remove_book(book_id)
+                
+                elif my_choice == "4":
+                    my_library.show_books()
+                    
+                    book_id = input("Geef het ID van het boek: ")
+
+                    print("\nBeschikbare statussen:")
+                    print("1. Library")
+                    print("2. Reading")
+                    print("3. Archive")
+                    print("4. Dropped")
+                    
+                    status_choice = input("Nieuwe status: ")
+                    
+                    statuses = {
+                        "1": "Library",
+                        "2": "Reading",
+                        "3": "Archive",
+                        "4": "Dropped"
+                    }
+                    
+                    if status_choice in statuses:
+                        my_library.change_status(book_id, statuses[status_choice])
+                    else:
+                        print("Ongeldige status!")
+                    
+                elif my_choice == "5":
+                    print("\n-=- CURRENTLY READING -=-")
+                    my_library.show_reading()
+                
+                elif my_choice == "6":
+                    print("\n-=- ARCHIVED BOOKS -=-")
+                    my_library.show_archived()
+                
+                elif my_choice == "7":
+                    print("\n-=- DROPPED BOOKS -=-")
+                    my_library.show_dropped()
                 
                 else:
                     break
