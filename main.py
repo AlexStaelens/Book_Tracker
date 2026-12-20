@@ -5,8 +5,8 @@ from library import Library
 
 
 def main():
-    void_library = Library()
-    my_library = Library()
+    void_library = Library("void")
+    my_library = Library("my_library")
     
     """
     boek1 = Book("1", "1984", "George Orwell", "Dystopie", "1949", "Reading")
@@ -97,9 +97,8 @@ def main():
                     
                     book = Book("0", title, author, genre, year, "Library")
                     
-                    if my_library.save_book(book):
-                        if my_library.add_book(book):
-                           print("Boek succesvol toegevoegd!")
+                    if my_library.add_book(book):
+                        print("Boek succesvol toegevoegd!")
                 
                 elif my_choice == "3":
                     my_library.show_books()
@@ -122,7 +121,7 @@ def main():
                     statuses = {
                         "1": "Library",
                         "2": "Reading",
-                        "3": "Archived",
+                        "3": "Archive",
                         "4": "Dropped"
                     }
                     

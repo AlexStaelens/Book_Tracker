@@ -1,56 +1,109 @@
-from database.database import insert_book
+from book import Book
+from database.database import (
+    get_all_books,
+    insert_book,
+    add_to_my_library,
+    get_my_library_books,
+    update_book_status,
+    remove_from_my_library
+)
 
 class Library:
-    def __init__(self):
+    def __init__(self, library_type="my_library"):
+
+        self.library_type = library_type
         self.books = []
+
+        self.load_books()
+    
+    def load_books(self):
+
+        if self.library_type == "void":
+            rows = get_all_books()
+        else:
+            rows = get_my_library_books()
+
+        self.books = []
+
+        for row in rows:
+
+            if self.library_type == "void":
+
+                book = Book(
+                    str(row[0]),
+                    row[1],
+                    row[2],
+                    row[3],
+                    row[4],
+                    "None"
+                )
+
+            else:
+
+                book = Book(
+                    str(row[0]),
+                    row[1],
+                    row[2],
+                    row[3],
+                    row[4],
+                    row[5]
+                )
+
+            self.books.append(book)
     
     #Checking for duplicate books
     def add_book(self, book):
-        for existing_book in self.books:
-            if(existing_book.title.strip().casefold() == book.title.strip().casefold() 
-               and existing_book.author.strip().casefold() == book.author.strip().casefold()):
-                    
-                print(f"{book.title} staat al in je bibliotheek!")
-                return False
-            
-        self.books.append(book)
-        return True
-    
-    #Avoids double ID's
-    def generate_id(self):
-        existing_ids = [
-            int(book.id)
-            for book in self.books
-            if str(book.id).isdigit()
-        ]
-        
-        return str(max(existing_ids, default=0) + 1)
+        if self.library_type != "my_library":
+            print("Gebruik de database om Book Void uit te breiden.")
+            return False
+
+        # Boek bestaat mogelijk al in de algemene database
+        book_id = insert_book(
+            book.title,
+            book.author,
+            book.genre,
+            book.year
+        )
+
+        if book_id is None:
+            return False
+
+        # Boek koppelen aan My Library
+        if add_to_my_library(book_id, book.status):
+
+            self.load_books()
+
+            return True
+
+        return False
+
             
     def remove_book(self, book_id):
-        for book in self.books:
-            if book.id == book_id:
-                self.books.remove(book)
-                print(f"{book.title} - {book.author} has been removed from your library.")
-                return
-        
-        print("Book not found.")
+        if remove_from_my_library(book_id):
+
+            self.load_books()
+
+            print("Boek succesvol verwijderd!")
+
+        else:
+            print("Boek niet gevonden.")
     
     def change_status(self, book_id, new_status):
-        valid_statuses = ["Library", "Reading", "Archive", "Dropped"]
-        
-        if new_status not in valid_statuses:
-            print("Invalid status.")
-            return
-        for book in self.books:
-            if book.id == book_id:
-                book.status = new_status
-                print(f"{book.title} status changed to {new_status}.")
-                return
-        
-        print("Book not found.")
+        if update_book_status(book_id, new_status):
+
+            self.load_books()
+
+            print("Status succesvol aangepast!")
+
+        else:
+            print("Status kon niet worden aangepast.")
         
     #Show Methods
     def show_books(self):
+        if not self.books:
+            print("Geen boeken gevonden.")
+            return
+
         for book in self.books:
             print(book)
     
@@ -63,7 +116,7 @@ class Library:
     def show_archived(self):
 
         for book in self.books:
-            if book.status == "Archived":
+            if book.status == "Archive":
                 print(book)
     
     def show_dropped(self):
