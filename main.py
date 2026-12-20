@@ -8,15 +8,11 @@ def main():
     void_library = Library()
     my_library = Library()
     
-    
+    """
     boek1 = Book("1", "1984", "George Orwell", "Dystopie", "1949", "Reading")
     boek2 = Book("2", "Shadow Slave - Child of Shadows", "Guiltythree", "Fantasy", "2026", "Library")
     boek3 = Book("3", "Harry Potter and The Deadly Hallows", "J.K. Rowling", "Fantasy", "2007", "None")
-
-    void_library.add_book(boek1)
-    void_library.add_book(boek2)
-    void_library.add_book(boek3)
-
+    """
     
     while True:
         print("\n-=- BOOK TRACKER -=-")
@@ -99,11 +95,11 @@ def main():
                     genre = input("Genre: ")
                     year = input("Publicatiejaar: ")
                     
-                    new_id = my_library.generate_id()
-                    book = Book(new_id, title, author, genre, year, "Library")
-
-                    if my_library.add_book(book):
-                        print("Boek succesvol toegevoegd!")
+                    book = Book("0", title, author, genre, year, "Library")
+                    
+                    if my_library.save_book(book):
+                        if my_library.add_book(book):
+                           print("Boek succesvol toegevoegd!")
                 
                 elif my_choice == "3":
                     my_library.show_books()

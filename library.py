@@ -1,3 +1,4 @@
+from database.database import insert_book
 
 class Library:
     def __init__(self):
@@ -70,3 +71,14 @@ class Library:
         for book in self.books:
             if book.status == "Dropped":
                 print(book)
+
+    #Uses our database
+    def save_book(self, book):
+        
+        book_id = insert_book(book.title, book.author, book.genre, book.year)
+        
+        if book_id is not None:
+            book.id = str(book_id)
+            return True
+        
+        return False

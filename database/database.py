@@ -3,10 +3,13 @@ import os
 
 print(os.getcwd())
 
+DATABASE_PATH = r"C:\PythonScript\Book_Tracker\database\book_tracker.db"
+
+
 def get_all_books():
     
     try:
-        with sqlite3.connect("book_tracker.db") as dbconnectie:
+        with sqlite3.connect(DATABASE_PATH) as dbconnectie:
             cursor = dbconnectie.cursor()
             query = "SELECT * FROM books"
             
@@ -24,7 +27,7 @@ def get_all_books():
 def insert_book(title, author, genre, year):
     
     try:
-        with sqlite3.connect("book_tracker.db") as dbconnectie:
+        with sqlite3.connect(DATABASE_PATH) as dbconnectie:
             cursor = dbconnectie.cursor()
             
             query = """
@@ -48,8 +51,6 @@ def insert_book(title, author, genre, year):
         return None
 
 if __name__ == "__main__":
-    
-    insert_book("Dune", "Frank Herbert", "Sciencefiction", "1965")
     
     books = get_all_books()
     
