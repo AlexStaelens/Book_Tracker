@@ -8,6 +8,9 @@ from database.database import (
     remove_from_my_library
 )
 
+import csv
+import os
+
 class Library:
     def __init__(self, library_type="my_library"):
 
@@ -124,14 +127,51 @@ class Library:
         for book in self.books:
             if book.status == "Dropped":
                 print(book)
+                
+                
+                
 
-    #Uses our database
-    def save_book(self, book):
-        
-        book_id = insert_book(book.title, book.author, book.genre, book.year)
-        
-        if book_id is not None:
-            book.id = str(book_id)
-            return True
-        
-        return False
+    def export_csv(self):
+
+        # Alleen My Library exporteren
+        if self.library_type != "my_library":
+            print("Alleen My Library kan geëxporteerd worden.")
+            return
+
+        self.load_books()
+
+        if not self.books:
+            print("Geen boeken om te exporteren.")
+            return
+
+        # Exportmap maken
+        os.makedirs("exports", exist_ok=True)
+
+        filename = os.path.join("exports", "my_library.csv")
+
+        with open(filename, "w", newline="", encoding="utf-8-sig") as file:
+
+            writer = csv.writer(file)
+
+            # Kolomnamen
+            writer.writerow([
+                "ID",
+                "Title",
+                "Author",
+                "Genre",
+                "Year",
+                "Status"
+            ])
+
+            # Boeken exporteren
+            for book in self.books:
+                writer.writerow([
+                    book.id,
+                    book.title,
+                    book.author,
+                    book.genre,
+                    book.year,
+                    book.status
+                ])
+
+        print(f"CSV succesvol geëxporteerd naar: {filename}")

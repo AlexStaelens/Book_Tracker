@@ -1,6 +1,10 @@
+# Python cache
 .spyproject/
 __pycache__/
 *.pyc
 
+# Virtuele omgeving
 venv/
 .env
+
+config.json

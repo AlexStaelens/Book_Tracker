@@ -24,6 +24,9 @@ def main():
         
         #Void Library
         if choice == "1":
+            
+            void_library.load_books()
+            
             while True:
                 print("-=- VOID LIBRARY -=-")
             
@@ -66,9 +69,11 @@ def main():
                     else:
                         print("Dit is geen geldig boeknummer!")
                         break
+                elif void_choice == "3":
+                    break
+                
                 else:
                     print("Gelieve een geldig nummer in te voeren.")
-                    break
         
         #My Library
         elif choice == "2":
@@ -82,7 +87,8 @@ def main():
                 print("5. Toon mijn Reading List")
                 print("6. Toon Archived books")
                 print("7. Toon Dropped books list")
-                print("8. Terug naar hoofdmenu")
+                print("8. Exporteer My Library naar CSV")
+                print("9. Terug naar hoofdmenu")
                 
                 my_choice = input("Keuze: ")
                 
@@ -143,6 +149,9 @@ def main():
                     my_library.show_dropped()
                 
                 elif my_choice == "8":
+                    my_library.export_csv()
+                
+                elif my_choice == "9":
                     break
                 
                 else:

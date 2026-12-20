@@ -1,10 +1,16 @@
 import sqlite3
+import json
 import os
 
-print(os.getcwd())
+# Hoofdmap van ons project
+PROJECT_FOLDER = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DATABASE_PATH = r"C:\PythonScript\Book_Tracker\database\book_tracker.db"
+# Instellingenbestand openen
+with open(os.path.join(PROJECT_FOLDER, "config.json"), "r") as file:
+    config = json.load(file)
 
+# Databaselocatie ophalen
+DATABASE_PATH = os.path.join(PROJECT_FOLDER, config["database_path"])
 
 def get_all_books():
     
@@ -26,7 +32,9 @@ def get_all_books():
 
 
 def insert_book(title, author, genre, year):
-        
+    
+    dbconnectie = None
+    
     try:
         with sqlite3.connect(DATABASE_PATH) as dbconnectie:
             cursor = dbconnectie.cursor()
@@ -69,6 +77,8 @@ def insert_book(title, author, genre, year):
 
 
 def add_to_my_library(book_id, status="Library"):
+    
+    dbconnectie = None
     
     try:
         dbconnectie = sqlite3.connect(DATABASE_PATH)
