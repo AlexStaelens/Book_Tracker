@@ -14,6 +14,16 @@ class Library:
             
         self.books.append(book)
         return True
+    
+    #Avoids double ID's
+    def generate_id(self):
+        existing_ids = [
+            int(book.id)
+            for book in self.books
+            if str(book.id).isdigit()
+        ]
+        
+        return str(max(existing_ids, default=0) + 1)
             
     def remove_book(self, book_id):
         for book in self.books:

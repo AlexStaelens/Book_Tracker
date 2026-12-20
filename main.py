@@ -62,8 +62,8 @@ def main():
                                             "Library"
                             )
                     
-                            my_library.add_book(new_book)
-                            print(f"\n{new_book.title} | is toegevoegd aan My Library!")
+                            if my_library.add_book(new_book):
+                                print(f"\n{new_book.title} | is toegevoegd aan My Library!")
                         else:
                             print("Dit boeknummer bestaat niet.")
                         
@@ -99,18 +99,11 @@ def main():
                     genre = input("Genre: ")
                     year = input("Publicatiejaar: ")
                     
-                    #We gaan een ID zoeken dat nog niet gebruikt is. (Dit wordt vervangen: str(len(my_library.books) + 1))
-                    existing_ids = [
-                        int(book.id) 
-                        for book in my_library.books 
-                        if str(book.id).isdigit()
-                    ]
-                    
-                    new_id = str(max(existing_ids, default=0) + 1)
+                    new_id = my_library.generate_id()
                     book = Book(new_id, title, author, genre, year, "Library")
 
-                    my_library.add_book(book)
-                    print("Boek succesvol toegevoegd!")
+                    if my_library.add_book(book):
+                        print("Boek succesvol toegevoegd!")
                 
                 elif my_choice == "3":
                     my_library.show_books()
