@@ -3,8 +3,17 @@ class Library:
     def __init__(self):
         self.books = []
     
+    #Checking for duplicate books
     def add_book(self, book):
+        for existing_book in self.books:
+            if(existing_book.title.strip().casefold() == book.title.strip().casefold() 
+               and existing_book.author.strip().casefold() == book.author.strip().casefold()):
+                    
+                print(f"{book.title} staat al in je bibliotheek!")
+                return False
+            
         self.books.append(book)
+        return True
             
     def remove_book(self, book_id):
         for book in self.books:

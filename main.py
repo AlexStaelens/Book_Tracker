@@ -16,15 +16,6 @@ def main():
     void_library.add_book(boek1)
     void_library.add_book(boek2)
     void_library.add_book(boek3)
-    
-    #TEST
-    my_library.add_book(boek1)
-    my_library.add_book(boek2)
-    my_library.show_books()
-    my_library.change_status("2", "Reading")
-    my_library.show_reading()
-    my_library.remove_book("2")
-    my_library.show_books()
 
     
     while True:
@@ -142,7 +133,7 @@ def main():
                     statuses = {
                         "1": "Library",
                         "2": "Reading",
-                        "3": "Archive",
+                        "3": "Archived",
                         "4": "Dropped"
                     }
                     
@@ -163,8 +154,11 @@ def main():
                     print("\n-=- DROPPED BOOKS -=-")
                     my_library.show_dropped()
                 
-                else:
+                elif my_choice == "8":
                     break
+                
+                else:
+                    print("Gelieve een geldig nummer in te geven.")
 
         elif choice == "3":
             print("Book Tracker afgesloten!")
